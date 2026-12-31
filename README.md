@@ -1,55 +1,74 @@
-# Retroid Pocket 6 Fan & RGB Control (LineageOS)
+﻿# RP6 Utility
 
-A premium system configuration utility designed specifically for the **Retroid Pocket 6** running LineageOS (Android). This application integrates directly into the native AOSP Settings app and provides advanced hardware controls for cooling, performance, and aesthetics.
+<div align="center">
 
----
-I SOLD MY RP6 SO NO MORE UPDATES
-## 🚀 Features
+**Fan control, CPU tuning, RGB lighting and display settings for Retroid Pocket 6**
 
-### 1. 🌀 Advanced Cooling & Fan Control
-- **Smart Mode (Auto)**: Leverages the kernel's default thermal profiles.
-- **Manual Mode**: Direct control over the fan levels (0 to 8).
-- **Hold Target Temp (PI Loop)**: A closed-loop proportional-integral controller that monitors SoC temperature and dynamically adjusts the fan speed to maintain your target temperature (e.g. 70°C).
-- **Custom Fan Curves**: Fully interactive, landscape-oriented graph editor to define custom temperature-to-fan-speed interpolation points (Quiet, Normal, Sport presets included).
-- **Safety Overrides**: Built-in watchdog that overrides custom settings and forces the fan to high speeds if the temperature exceeds critical limits (75°C+).
+[![License](https://img.shields.io/badge/license-GPLv3-green.svg)](LICENSE)
+[![Kotlin](https://img.shields.io/badge/Kotlin-1.9+-purple.svg)](https://kotlinlang.org/)
+[![Compose](https://img.shields.io/badge/Compose-1.6+-blue.svg)](https://developer.android.com/jetpack/compose)
 
-### 2. 💡 Dynamic Joystick RGB lighting
-- **Static Color**: Assign any custom color using the built-in **RGB Color Picker**.
-- **Rainbow Loop**: A visually rotating clockwise spectrum across all 8 joystick LEDs.
-- **Pulse/Breathe**: A smooth brightness modulation loop for your custom color.
-- **Ambilight (Screen Reactive)**: A lightweight, low-overhead screen sampler that grabs active screen colors in real-time and mirrors them onto the joystick LEDs.
-- **Battery Level Indicator**: Animates the LEDs from Green (Full) to Amber (Medium) to Red (Low).
-- **SoC Temperature Indicator**: Maps active temperatures to colors (Blue ⟷ Orange ⟷ Red).
+</div>
 
-### 3. 📊 Telemetry OSD Overlay
-- A floating stats overlay showing real-time **FPS** (queried via SurfaceFlinger), **SoC Temperature**, active **CPU Profile**, and **Battery** status.
-- Support for dragging and positioning.
-- Safe lock mode: Once locked, the overlay becomes fully input-transparent (pass-through clicks), allowing games to capture touch inputs normally.
+## Overview
 
-### 4. ⚡ AutoTDP & CPU Governors
-- **AutoTDP**: A background monitoring loop that dynamically scales maximum CPU clock caps on all cores (from 40% to 100%) to maintain a targeted frame rate (30, 40, 45, or 60 FPS) while maximizing battery life.
-- **Kernel Thermal Control Toggle**: Allows disabling AOSP thermal capping during gaming.
+RP6 Utility is a power user app for the **Retroid Pocket 6** (and Retroid 6-Lineage family) handheld. It gives you direct control over:
 
----
+- Fan control with smart temperature-based curves
+- CPU mode tuning (Power Saving, Balanced, Ultra, Adaptive)
+- Joystick RGB lighting with 17 modes
+- Display refresh rate switching (60/90/120 Hz)
+- Performance overlay with FPS and temperature monitoring
+- Quick settings tiles for one-tap control
 
-## ⚙️ AOSP Settings Integration
-The app implements `com.android.settings.action.IA_SETTINGS` settings injection, embedding it seamlessly into the root category of Android's settings list with a branded icon and summary.
+> **Root Required:** All hardware control features require root access (Magisk/KernelSU).
 
----
+## Features
 
-## 🛠️ Build & Installation
+### Fan Control
+- Off, Quiet, Smart, Sport, Max, and Custom modes
+- Custom temperature/level curve builder
+- Improved smart mode: 75-79C=level 4, 80-84C=ramp 4-6, 85C+=level 8
 
-### Prerequisites
-- Root access (Magisk / KernelSU) is required on the Retroid Pocket 6 since the application directly writes to system-level sysfs nodes (e.g., `/sys/class/thermal/` and `/sys/class/leds/`).
+### CPU Modes
+- POWER_SAVING, BALANCED, ULTRA, ADAPTIVE
 
-### Building from Source
-Run the following commands to compile:
-```bash
-./gradlew assembleDebug
-```
-The output APK will be generated at: `app/build/outputs/apk/debug/app-debug.apk`
+### RGB Lighting
+- 17 modes: Static colors + Effects (Breathing, Rainbow, Pulse, Wave, Chase, Fire, Meteor, Starlight, Random Cycle)
+- Adjustable brightness (0-8)
 
----
+### Performance Overlay
+- Real-time FPS, temperature, CPU usage, memory stats
 
-## 📝 License
-This project is open-source and available under the MIT License.
+## Installation
+
+From source, open pp_project/ in Android Studio or run:
+`
+./gradlew assembleRelease
+`
+
+The APK will be at: pp_project/app/build/outputs/apk/release/app-release-unsigned.apk
+
+## Requirements
+
+- Retroid Pocket 6 / RP6 LineageOS
+- Root: Magisk or KernelSU
+- Android 12+ (API 26+)
+
+### Permissions
+
+- FOREGROUND_SERVICE - Background service
+- WRITE_SECURE_SETTINGS - CPU mode switching
+- SYSTEM_ALERT_WINDOW - Performance overlay
+- RECEIVE_BOOT_COMPLETED - Boot recovery
+- POST_NOTIFICATIONS - Status bar notification
+
+## License
+
+GNU General Public License v3.0
+
+## Credits
+
+Based on [Retroid Pocket 6 LineageOS Fan & RGB Control](https://github.com/hasan-ege/Retroid-Pocket-6-Lineage-OS-Fan-and-RGB-Control) by hasan-ege.
+
+RP6 Utility is a fork with package rebranding, smart fan fix, and feature improvements.
