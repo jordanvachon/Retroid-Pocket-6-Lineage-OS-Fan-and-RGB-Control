@@ -1,14 +1,14 @@
-plugins {
+﻿plugins {
   alias(libs.plugins.android.application)
   alias(libs.plugins.compose.compiler)
   alias(libs.plugins.kotlin.serialization)
 }
 
 android {
-    namespace = "com.example.handheldsettings"
+    namespace = "com.rp6utility"
     compileSdk = 36
     defaultConfig {
-        applicationId = "com.example.handheldsettings"
+        applicationId = "com.rp6utility"
         minSdk = 26
         targetSdk = 36
         versionCode = 2
