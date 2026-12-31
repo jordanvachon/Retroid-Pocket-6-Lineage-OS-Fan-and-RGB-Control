@@ -15,14 +15,10 @@ android {
         versionName = "2.0.0"
     }
 
-    signingConfigs {}
-    }
-
     buildTypes {
         release {
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            
         }
     }
     compileOptions {
@@ -90,9 +86,6 @@ dependencies {
   // Coroutines
   implementation(libs.kotlinx.coroutines.android)
 
-  // libsu — persistent root shell
+  // libsu - persistent root shell
   implementation(libs.libsu.core)
 }
-
-
-
