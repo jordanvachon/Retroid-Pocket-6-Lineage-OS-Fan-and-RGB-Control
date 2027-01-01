@@ -21,7 +21,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:windowSoftInputMode="adjustResize"
-        android:theme="@style/Theme.Rp6Utility">
+        android:theme="@style/Theme.HandheldSettings">
 
         <activity
             android:name=".MainActivity"
@@ -32,7 +32,6 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- Settings Injection (IA_SETTINGS) to embed app in AOSP Settings -->
             <intent-filter>
                 <action android:name="com.android.settings.action.IA_SETTINGS" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -45,14 +44,10 @@
                 android:value="top_level_personalize_category" />
             <meta-data android:name="com.android.settings.summary"
                 android:value="Fan, CPU, RGB and display settings" />
-            <meta-data android:name="com.android.settings.icon"
-                android:resource="@drawable/ic_settings_icon" />
             <meta-data android:name="com.android.settings.bg.argb"
                 android:value="-10453621" />
             <meta-data android:name="com.android.settings.bg.hint"
                 android:resource="@android:color/holo_purple" />
-            <meta-data android:name="com.android.settings.icon_color_scheme"
-                android:value="purple" />
             <meta-data android:name="com.android.settings.order"
                 android:value="-250" />
         </activity>
@@ -110,7 +105,6 @@
             android:name=".tile.CpuProfileTileService"
             android:exported="true"
             android:label="CPU Profile"
-            android:icon="@drawable/ic_settings_icon"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
@@ -161,7 +155,17 @@
             </intent-filter>
         </service>
 
+        <!-- Gamepad Layout Quick Settings Tile -->
+        <service
+            android:name=".tile.GamepadLayoutTile"
+            android:exported="true"
+            android:label="Controller Layout"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
     </application>
 
 </manifest>
-
